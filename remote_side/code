@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# ARG_1 or CUR_DIR
+TARGET_PATH="${1:-.}"
+ABS_PATH=$(realpath "$TARGET_PATH")
+
+# REMOTE can be any SSH host alias pointing to your Windows machine (e.g. via relay)
+REMOTE="{YOUR_WINDOWS_SSH_HOST}"
+
+# Get the server name
+MACHINE=$(uname -n)
+
+ssh "$REMOTE" "powershell -NoProfile -Command \"Set-Content -Path '{PATH of vscode_machine.txt}' -Value '$MACHINE'; Set-Content -Path '{PATH of vscode_path.txt}' -Value '$ABS_PATH'; schtasks /Run /TN OpenVSCode\""
