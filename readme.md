@@ -41,6 +41,7 @@ I solved this using **Windows Task Scheduler**:
 | Remote server | Linux   |
 
 - You also need a relay server (e.g. a Raspberry Pi) to act as the reverse tunnel middleman.
+- Or, you could use other P2P protocols (e.g. [iroh](https://www.iroh.computer/))
 ---
 
 ## Installation
